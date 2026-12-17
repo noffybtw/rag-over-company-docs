@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="228" viewBox="0 0 920 228">
+<rect width="920" height="228" fill="#1e1e1e"/>
+<text x="14" y="24" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">$ python -m rag_docs demo</text>
+<text x="14" y="44" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">Q: How many days of paid annual leave does a full-time employee get?</text>
+<text x="14" y="64" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">A: Every full-time employee receives 26 days of paid annual leave per calendar year, in addition to public holidays.</text>
+<text x="14" y="84" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">   cites annual-leave-p1-2</text>
+<text x="14" y="104" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">Q: How much is paid per mile when I use my own car for work?</text>
+<text x="14" y="124" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">A: Use of a private car on company business is paid at 0.62 USD per mile, with no allowance for fuel on top.</text>
+<text x="14" y="144" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">   cites travel-expenses-p2-2</text>
+<text x="14" y="164" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">Q: What is the company's policy on bringing pets to the office?</text>
+<text x="14" y="184" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">A: refused</text>
+<text x="14" y="204" font-family="monospace" font-size="13" fill="#e6e6e6" xml:space="preserve">demo output written to results/tmp/demo/demo-answers.jsonl</text>
+</svg>

@@ -1,0 +1,188 @@
+# Retrieval and answer questions for the Quillfeather Freight corpus (fictional company).
+# gold: chunk ids that hold the answer (empty = not in the corpus, the system must refuse).
+# evidence: a quote that must appear in a gold chunk (tests check it). live: part of the
+# fixed subset of the live answer run (docs/LIVE.md).
+questions:
+  - id: annual-leave-days
+    question: "How many days of paid holiday does a full-time employee get each year?"
+    gold: [annual-leave-p1-2]
+    evidence: "26 days of paid annual leave"
+    live: true
+  - id: annual-leave-notice
+    question: "How far in advance must I ask for a two-week holiday?"
+    gold: [annual-leave-p1-3]
+    evidence: "Requests for longer periods need four weeks of notice"
+  - id: annual-leave-peak-season
+    question: "Can warehouse staff take a long holiday in December?"
+    gold: [annual-leave-p1-3]
+    evidence: "may take at most five consecutive days of leave"
+  - id: annual-leave-carry-over
+    question: "Until when can I use leave days carried over from last year?"
+    gold: [annual-leave-p1-4]
+    evidence: "Carried-over days must be used by 31 March"
+    live: true
+  - id: annual-leave-payout
+    question: "Is unused holiday paid out when I leave the company?"
+    gold: [annual-leave-p1-5]
+    evidence: "the remaining days of the current year are paid at the normal daily rate"
+  - id: sick-leave-doctor-note
+    question: "From which day of illness do I need a doctor's note?"
+    gold: [sick-leave-p1-3]
+    evidence: "From the fourth calendar day of absence you need a doctor's note"
+    live: true
+  - id: sick-leave-full-pay
+    question: "How long do I keep my full pay when I am off sick?"
+    gold: [sick-leave-p1-4]
+    evidence: "full pay for the first 10 working days of sickness"
+  - id: sick-leave-shift-line
+    question: "Which number do warehouse shift workers call when they are ill?"
+    gold: [sick-leave-p1-2]
+    evidence: "call the shift lead line"
+  - id: parental-birth-paid
+    question: "How many weeks of parental leave are paid at full salary for the birth parent?"
+    gold: [parental-leave-p1-3]
+    evidence: "The first 18 weeks are paid at full salary"
+    live: true
+  - id: parental-second-parent
+    question: "How much paid leave does the second parent get?"
+    gold: [parental-leave-p1-4]
+    evidence: "6 weeks of leave at full salary"
+  - id: parental-keeping-in-touch
+    question: "How many days may I work during parental leave without ending it?"
+    gold: [parental-leave-p1-6]
+    evidence: "up to 10 keeping-in-touch days"
+  - id: parental-eligibility
+    question: "How long must I have worked here to get enhanced parental pay?"
+    gold: [parental-leave-p1-2]
+    evidence: "at least 26 weeks of service"
+  - id: remote-days-per-week
+    question: "How many days a week can office staff work from home?"
+    gold: [remote-work-p1-2]
+    evidence: "may work from home up to three days per week"
+    live: true
+  - id: remote-abroad
+    question: "For how many days a year may I work from another country?"
+    gold: [remote-work-p1-3]
+    evidence: "up to 20 working days per calendar year"
+  - id: remote-home-office
+    question: "Is there money for a desk chair for my home office?"
+    gold: [remote-work-p1-4]
+    evidence: "A one-time home office allowance of 300 USD"
+  - id: travel-lisbon-meals
+    question: "What is the daily meal allowance for a business trip to Lisbon?"
+    gold: [travel-expenses-p1-6]
+    evidence: "| Lisbon | 165 | 52 | public transport |"
+    live: true
+    tags: [table]
+  - id: travel-zurich-hotel
+    question: "What is the maximum hotel rate per night in Zurich?"
+    gold: [travel-expenses-p2-1]
+    evidence: "| Zurich | 270 | 84 | public transport |"
+    live: true
+    tags: [table, page-2]
+  - id: travel-oslo-hotel
+    question: "How much may a hotel in Oslo cost per night?"
+    gold: [travel-expenses-p1-7]
+    evidence: "| Oslo | 240 | 76 | public transport |"
+    tags: [table]
+  - id: travel-unlisted-city
+    question: "What meal allowance applies in a city that is not listed in the travel policy?"
+    gold: [travel-expenses-p2-1]
+    evidence: "For a city that is not in the table"
+    tags: [table, page-2]
+  - id: travel-business-class
+    question: "Who has to approve a business class flight?"
+    gold: [travel-expenses-p1-3]
+    evidence: "Business class needs written approval from the Chief Operating Officer"
+    live: true
+  - id: travel-mileage
+    question: "How much is paid per mile when I use my own car for work?"
+    gold: [travel-expenses-p2-2]
+    evidence: "0.62 USD per mile"
+    tags: [page-2]
+  - id: travel-claim-deadline
+    question: "What is the deadline for submitting travel expense claims?"
+    gold: [travel-expenses-p2-3]
+    evidence: "within 30 days of the end of the trip"
+    tags: [page-2]
+  - id: security-password-length
+    question: "What is the minimum length of a password?"
+    gold: [it-security-p1-3]
+    evidence: "at least 14 characters long"
+  - id: security-lost-laptop
+    question: "I lost my work laptop on the train. What should I do?"
+    gold: [it-security-p1-6]
+    evidence: "must be reported to the IT service desk within one hour"
+    live: true
+  - id: security-usb
+    question: "Can I copy files to a USB stick?"
+    gold: [it-security-p1-4]
+    evidence: "USB storage devices are blocked on company laptops"
+  - id: conduct-gift-limit
+    question: "What is the maximum value of a gift I may accept from a supplier?"
+    gold: [code-of-conduct-p1-3]
+    evidence: "up to 50 USD per person per year"
+    live: true
+  - id: conduct-anonymous-report
+    question: "How can I report suspected fraud anonymously?"
+    gold: [code-of-conduct-p1-5]
+    evidence: "accepts anonymous reports"
+  - id: procurement-quotes
+    question: "How many quotes do I need for a purchase of 20,000 USD?"
+    gold: [procurement-p1-2]
+    evidence: "| 10,001 to 50,000 USD | Finance Controller | three written quotes |"
+    live: true
+    tags: [table]
+  - id: retention-cctv
+    question: "How long is warehouse CCTV footage kept?"
+    gold: [data-retention-p1-3]
+    evidence: "| CCTV footage at warehouses | 30 days | overwritten |"
+    live: true
+    tags: [table]
+  - id: retention-breach-regulator
+    question: "Within how many hours must a data breach be reported to the regulator?"
+    gold: [data-retention-p1-5]
+    evidence: "within 72 hours of becoming aware of it"
+  - id: safety-forklift-speed
+    question: "What is the speed limit for forklifts in the warehouse?"
+    gold: [health-safety-p1-3]
+    evidence: "6 miles per hour"
+  - id: safety-heat
+    question: "What happens when it gets very hot in the warehouse?"
+    gold: [health-safety-p1-7]
+    evidence: "a 15-minute cooling break every two hours"
+  - id: training-yearly-budget
+    question: "How much can I spend on courses each year?"
+    gold: [training-budget-p1-2]
+    evidence: "personal learning budget of 1,200 USD per calendar year"
+  - id: onboarding-probation
+    question: "How long is the probation period for new employees?"
+    gold: [onboarding-p1-5]
+    evidence: "The probation period lasts six months"
+  - id: no-answer-pets
+    question: "What is the policy on bringing pets to the office?"
+    gold: []
+    live: true
+    tags: [unanswerable]
+  - id: no-answer-pension
+    question: "How much does the company contribute to the pension plan?"
+    gold: []
+    live: true
+    tags: [unanswerable]
+  - id: no-answer-bonus
+    question: "When is the annual bonus paid out?"
+    gold: []
+    tags: [unanswerable]
+  - id: no-answer-parking
+    question: "Is there free parking for employees at the Harborview office?"
+    gold: []
+    tags: [unanswerable]
+  - id: no-answer-overtime
+    question: "What is the overtime pay rate for weekend shifts?"
+    gold: []
+    live: true
+    tags: [unanswerable]
+  - id: no-answer-gym
+    question: "Does the company pay for a gym membership?"
+    gold: []
+    tags: [unanswerable]

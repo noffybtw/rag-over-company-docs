@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69,<90"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-over-company-docs"
+version = "0.1.0"
+description = "Question answering over company PDFs with hybrid search; retrieval and answers measured separately"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "numpy>=2.5,<3",
+  "pydantic>=2.14,<3",
+  "pymupdf>=2.2,<3",
+  "pyyaml>=6.0.5,<7",
+]
+
+[project.optional-dependencies]
+local-model = ["fastembed>=0.10,<0.11"]
+dev = [
+  "pytest>=9.2,<10",
+  "pytest-socket>=0.8.1,<0.9",
+  "ruff>=0.17.7,<0.18",
+]
+
+[project.scripts]
+rag-docs = "rag_docs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+addopts = "-q --disable-socket"
+testpaths = ["tests"]
+markers = [
+  "local_model: needs fastembed and the model files in RAG_DOCS_MODEL_CACHE; skipped otherwise (CI)",
+]
