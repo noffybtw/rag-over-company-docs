@@ -69,6 +69,7 @@ effect. The judge scores three criteria (context relevance, groundedness, answer
 One preflight + 2 x 15 answer calls + 30 judge calls. The counter file is locked (`flock`) around
 count and append; retries count; the cap cannot be set above sixty-one. With no spare call a retry
 costs the last judgment, which is then reported as missing; this is preferred over raising the cap.
+The cap holds per counter file, so every command uses the same `--calls` path.
 
 ## PDFs are rendered at run time, not committed
 The corpus lives as Markdown in `corpus/`, and `scripts/render_pdfs.py` (or any CLI command)
@@ -87,6 +88,8 @@ the rendered PDFs back through the same ingest path a real PDF takes.
 - dev: `pytest`, `pytest-socket` (tests offline by force), `ruff`.
 Note: pymupdf 2.2 itself pulls in onnxruntime, networkx, pymupdf-layout and a few others, so the
 base install is larger than the three direct dependencies suggest.
+CI installs with `pip install -c requirements.lock`, so it gets the tested versions (pymupdf 2.2:
+another layout could move chunk ids and the pinned raw files).
 
 ## Exceptions to the shared skeleton
 - No `replay` provider: the answer run stores every reply and envelope in its rows, and no step

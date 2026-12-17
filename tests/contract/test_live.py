@@ -17,6 +17,7 @@ from conftest import CAPTURED, ROOT
 
 from rag_docs import live
 from rag_docs.answer import fake_answerer
+from rag_docs.evaluate import Question
 from rag_docs.judge import fake_judge
 from rag_docs.providers import (
     BudgetExceeded,
@@ -96,8 +97,111 @@ def test_summary_counts_refusals_citations_and_cost(hash_index, questions, tmp_p
     live.run_judgments([answers], index, FakeProvider(fake_judge, "j"), judged)
     s = live.summarise(subset, [answers], judged)["models"]["m1"]
     assert s["answers"] == 15 and s["missing"] == [] and s["judged"] == 15
-    assert s["refusal_correct"] == sum(r["refused"] != r["answerable"] for r in read_rows(answers))
+    assert s["refusal_correct"] == 13
     assert s["answer_cost_usd_mean"] == 0.0 and s["reported_models"] == ["m1"]
+
+
+def _q(qid, gold=()):
+    return Question(id=qid, question=f"Question {qid}?", gold=list(gold), evidence="e" * bool(gold))
+
+
+def _answer(qid, model, gold, citations, refused, accepted, cost, ms, reported=None):
+    return {
+        "id": qid,
+        "answerable": bool(gold),
+        "gold": gold,
+        "requested_model": model,
+        "reported_model": reported or model,
+        "citations": citations,
+        "refused": refused,
+        "accepted": accepted,
+        "cost_usd": cost,
+        "duration_ms": ms,
+    }
+
+
+def _verdict(qid, model, scores, cost):
+    keys = ("context_relevance", "groundedness", "answer_relevance")
+    return {
+        "id": qid,
+        "answer_model": model,
+        "scores": dict(zip(keys, scores, strict=True)) if scores else None,
+        "cost_usd": cost,
+    }
+
+
+def test_summary_file_from_hand_written_rows_equals_literal_values(tmp_path):
+    questions = [_q("a1", ["g1"]), _q("a2", ["g2"]), _q("a3", ["g3", "g4"]), _q("a4", ["g5"])]
+    questions += [_q("u1"), _q("u2"), _q("a5", ["g6"])]
+    m1 = [
+        _answer("a1", "m1", ["g1"], ["g1"], False, True, 0.01, 1000),  # cites gold
+        _answer("a2", "m1", ["g2"], ["x9"], False, True, 0.02, 3000, "m1-alt"),  # cites a miss
+        _answer("a3", "m1", ["g3", "g4"], ["g4", "x1"], False, True, 0.03, 2000),  # one of two
+        _answer("a4", "m1", ["g5"], [], True, False, 0.04, 4000),  # answerable, refused
+        _answer("u1", "m1", [], [], True, True, None, 500),  # unanswerable, refused, no cost
+        _answer("u2", "m1", [], ["c7"], False, True, 0.05, 6000),  # unanswerable, answered
+        _answer("zz", "m1", ["g1"], ["g1"], False, True, 9.0, 9),  # not in the question set
+    ]
+    m2 = [_answer("a1", "m2", ["g1"], ["g1"], False, True, 0.5, 100)]
+    verdicts = [
+        _verdict("a1", "m1", (5, 5, 4), 0.001),
+        _verdict("a2", "m1", (4, 2, 3), 0.002),
+        _verdict("a3", "m1", (3, 4, 5), 0.003),
+        _verdict("a4", "m1", None, None),  # judge error
+        _verdict("u2", "m1", (3, 1, 2), 0.004),
+        _verdict("a1", "m2", (1, 1, 1), 0.005),
+    ]
+    files = [tmp_path / "m1.jsonl", tmp_path / "m2.jsonl", tmp_path / "j.jsonl"]
+    for path, rows in zip(files, (m1, m2, verdicts), strict=True):
+        path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    out = live.write_summary(tmp_path / "out", live.summarise(questions, files[:2], files[2]))
+    assert json.loads(out.read_text()) == {
+        "questions": 7,
+        "models": {
+            "m1": {
+                "answers": 6,
+                "missing": ["a5"],
+                "reported_models": ["m1", "m1-alt"],
+                "accepted_as_returned": 5,
+                "refusal_correct": 4,
+                "answerable_answered": 3,
+                "cites_gold": 2,
+                "unanswerable_refused": 1,
+                "judged": 4,
+                "judge_errors": 1,
+                "judge_means": {
+                    "context_relevance": 3.75,
+                    "groundedness": 3.0,
+                    "answer_relevance": 3.5,
+                },
+                "answer_cost_usd_mean": 0.03,
+                "answer_cost_usd_total": 0.15,
+                "answer_latency_ms_p50": 2500.0,
+            },
+            "m2": {
+                "answers": 1,
+                "missing": ["a2", "a3", "a4", "a5", "u1", "u2"],
+                "reported_models": ["m2"],
+                "accepted_as_returned": 1,
+                "refusal_correct": 1,
+                "answerable_answered": 1,
+                "cites_gold": 1,
+                "unanswerable_refused": 0,
+                "judged": 1,
+                "judge_errors": 0,
+                "judge_means": {
+                    "context_relevance": 1.0,
+                    "groundedness": 1.0,
+                    "answer_relevance": 1.0,
+                },
+                "answer_cost_usd_mean": 0.5,
+                "answer_cost_usd_total": 0.5,
+                "answer_latency_ms_p50": 100,
+            },
+        },
+        "judge_cost_usd_total": 0.015,
+        "cost_note": "API-equivalent cost reported by the Claude Code CLI, not money paid",
+    }
 
 
 FAKE_CLAUDE = '''#!{python}

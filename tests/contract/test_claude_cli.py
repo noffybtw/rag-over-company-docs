@@ -95,6 +95,13 @@ def test_error_envelope_stops_without_retry(tmp_path):
     assert len(runner.calls) == 1 and kinds(tmp_path) == ["call"]
 
 
+def test_error_envelope_with_null_result_stops_after_one_counted_call(tmp_path):
+    runner = Runner(success(is_error=True, result=None, modelUsage={}), success())
+    with pytest.raises(ProviderDown, match="error envelope"):
+        provider(tmp_path, runner).complete("s", "u")
+    assert len(runner.calls) == 1 and kinds(tmp_path) == ["call"]
+
+
 def test_missing_binary_stops(tmp_path):
     with pytest.raises(ProviderDown, match="cannot start"):
         provider(tmp_path, Runner(FileNotFoundError(2, "x"))).complete("s", "u")

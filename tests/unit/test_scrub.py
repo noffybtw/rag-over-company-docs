@@ -39,4 +39,4 @@ def test_append_row_never_writes_the_raw_ids_or_address(tmp_path):
 
 def test_committed_fixture_ids_are_invented_values():
     meta = json.loads((CAPTURED / "claude-cli-success.synthetic.meta.json").read_text())
-    assert "every value invented" in meta["origin"]
+    assert "every free value invented" in meta["origin"]

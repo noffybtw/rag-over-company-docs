@@ -55,7 +55,7 @@ Longer notes: [docs/DECISIONS.md](docs/DECISIONS.md).
 
   Hybrid puts a gold chunk into the top five for every scored question, while its first gold hit sits a little lower on average than with either list alone (rank fusion lifts chunks that both lists rank in the middle). With the hash embedder used in CI the dense list is weak (dense 0.7059 [R8], MRR 0.6491 [R9]) and drags hybrid down (0.8529 [R10], MRR 0.8278 [R11]): those numbers show the pipeline works offline, not how good semantic search is. The hash numbers are pinned by a test that recomputes them and compares the raw files byte for byte; the real-model numbers by the same test marked `local_model`
 - Answers: not measured yet. Answer numbers: part two, not run yet (docs/LIVE.md: fifteen questions, two answer models, one judge, a hard cap of sixty-one counted calls)
-- Cost and latency: no live run yet. Live figures will be the API-equivalent cost reported by the Claude Code CLI, not money paid under a subscription
+- Cost and latency: no live run yet. Live figures will be the API-equivalent cost reported by the Claude Code CLI, not money paid under a subscription; the CLI adds its own system prompt, so cost per call is higher than a bare API call
 - CI: GitHub Actions, lint and tests with the hash embedder only, offline, no secrets
 
 ## Failure modes and limits
@@ -65,6 +65,7 @@ Longer notes: [docs/DECISIONS.md](docs/DECISIONS.md).
 - The renderer supports a Markdown subset, and ingest reads headings from font sizes and paragraphs from vertical gaps of that renderer. Scanned PDFs, multi-column layouts and tables drawn with lines were not tested; the table header carry works only for this renderer's text tables.
 - The hash embedder is lexical, so the dense and hybrid numbers with it measure the pipeline, not semantic search. With it, the split-table rows are checked with BM25 only; with the real model they are checked with hybrid search.
 - The citation check proves that a cited chunk was retrieved, not that it supports the sentence; support is the judge's groundedness score in part two. Refusal relies on the model's instruction plus these checks; there is no retrieval score threshold.
+- Prompt injection: a retrieved chunk that contains instructions can steer the answer; the checks only prove that the cited ids were retrieved; documents are trusted input.
 - The live plan has no spare call: a retry takes the place of the last judgment, which is then reported as missing.
 - One judge model scores both answer models; its bias toward either is not measured.
 - Model: `BAAI/bge-small-en-v1.5` (ONNX export `Qdrant/bge-small-en-v1.5-onnx-Q`, through fastembed). Its license is MIT according to fastembed's model list (fastembed version 0.10.0); the local cache holds the model files but not the model card, so the license was not read from a model card.

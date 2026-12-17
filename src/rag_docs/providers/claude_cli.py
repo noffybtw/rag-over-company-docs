@@ -38,10 +38,13 @@ JUDGE_MODEL = "claude-sonnet-5-5"
 
 
 def read_envelope(stdout: str) -> dict:
-    """The result envelope as a dict; ValueError when stdout is not one."""
+    """The result envelope as a dict; ValueError when stdout is not one, ProviderDown when it is
+    an error envelope (checked before the result text, so `result: null` stops too)."""
     data = json.loads(stdout)
     if not isinstance(data, dict) or data.get("type") != "result":
         raise ValueError("not a claude CLI result envelope")
+    if data.get("is_error") is True:
+        raise ProviderDown("the claude CLI returned an error envelope (is_error is true)")
     if not isinstance(data.get("result"), str) or not isinstance(data.get("is_error"), bool):
         raise ValueError("result envelope without result text or is_error flag")
     return data
@@ -91,8 +94,6 @@ class ClaudeCliProvider:
             env = read_envelope(proc.stdout)
         except (ValueError, TypeError, RecursionError):
             return None
-        if env["is_error"]:
-            raise ProviderDown("the claude CLI returned an error envelope (is_error is true)")
         model = reported_model(env, self.model)
         duration = env.get("duration_ms")
         return Completion(

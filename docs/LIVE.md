@@ -38,6 +38,7 @@ and checks that they spend exactly the sixty-one calls and that call sixty-two i
 ## Rules during the run
 - One `rag-docs` process at a time on `results/live/calls.jsonl` (the counter is also locked with
   `flock`, count and append under one lock).
+- Never change `--calls`; a new counter file means a new cap of 61.
 - Every attempt is counted before the process starts, retries too. A timeout or unreadable reply is
   retried once; an error envelope or a `claude` binary that cannot start stops the batch at once
   (exit 1), and three failed calls in a row stop it too.
