@@ -14,9 +14,11 @@ Every number in README.md comes from a row below. Raw output of each run is in r
 | R9 | MRR, dense, hash embedder, 34 answerable of 40 questions | 0.6491 | mean reciprocal rank | `rag-docs eval-retrieval --build B --out results/20261217-retrieval-hash` | 2026-12-17 | E1 | 5204cff | results/20261217-retrieval-hash/summary.json |
 | R10 | recall@5, hybrid RRF, hash embedder, 34 answerable of 40 questions | 0.8529 | share of gold chunks | `rag-docs eval-retrieval --build B --out results/20261217-retrieval-hash` | 2026-12-17 | E1 | 5204cff | results/20261217-retrieval-hash/summary.json |
 | R11 | MRR, hybrid RRF, hash embedder, 34 answerable of 40 questions | 0.8278 | mean reciprocal rank | `rag-docs eval-retrieval --build B --out results/20261217-retrieval-hash` | 2026-12-17 | E1 | 5204cff | results/20261217-retrieval-hash/summary.json |
+| R12 | tests passed on the fix commit, without the real model (4 skipped: the local_model tests) | 142 | tests | `pytest -p no:cacheprovider` | 2026-12-17 | E2 | 4151b64 | results/20261217-tests-fix/pytest.txt |
 
 ## Environments
 E1: Linux x86_64, 6 vCPU, 11 GB RAM, Python 3.12.3, no network, no LLM call; deps from requirements.lock (pip freeze of the tested venv, editable install excluded); fastembed 0.10.0 with BAAI/bge-small-en-v1.5 (ONNX export Qdrant/bge-small-en-v1.5-onnx-Q) from a local cache, HF_HUB_OFFLINE=1
+E2: as E1, but the `[dev]` install only (no fastembed, no model; the local_model tests skip)
 
 ## Live-call budget
 Cap for this repo: 61 calls (1 preflight + 30 answer + 30 judge, docs/LIVE.md). Used: 0 (run ids: none; part two not run yet). Provider: `claude -p --model <claude-sonnet-5-5 | claude-opus-5-5> --output-format json`, subscription.
