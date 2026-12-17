@@ -1,0 +1,21 @@
+{
+  "chunks": 86,
+  "embedder": "hash-512",
+  "k": 5,
+  "methods": {
+    "bm25": {
+      "mrr": 0.9341,
+      "recall@5": 0.9706
+    },
+    "dense": {
+      "mrr": 0.6491,
+      "recall@5": 0.7059
+    },
+    "hybrid": {
+      "mrr": 0.8278,
+      "recall@5": 0.8529
+    }
+  },
+  "questions": 40,
+  "scored": 34
+}

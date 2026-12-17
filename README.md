@@ -43,9 +43,17 @@ second LLM call used only in the measured answer run.
 Longer notes: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## How quality is checked
-- Tests: unit (chunking, rank fusion, citation check, refusal rule, schema, budget), retrieval with the hash embedder, contract (the claude CLI provider against an injected runner and a synthetic envelope; the docs/LIVE.md commands as written against a fake `claude` on PATH), end to end offline (the CLI), and tests marked `local_model` for the real embedding model; run with `pytest`. Counts and dates are in docs/RESULTS.md
+- Tests: unit (chunking, rank fusion, citation check, refusal rule, schema, budget), retrieval with the hash embedder, contract (the claude CLI provider against an injected runner and a synthetic envelope; the docs/LIVE.md commands as written against a fake `claude` on PATH), end to end offline (the CLI), and tests marked `local_model` for the real embedding model; run with `pytest`: 142 tests passed [R1] on the code commit, with the real-model tests run on the host, not skipped (the two tests that compare fresh numbers with the committed raw files were skipped there because those files came in the next commit)
 - Bad samples: a question whose answer is not in the corpus ends in a refusal, and a reply citing a chunk id that was not retrieved fails the check and is refused (tests/unit/test_bad_samples.py); a table split across chunks: the gold chunk of each travel-table row must be in the top five (BM25 with the hash embedder, hybrid with the real model in tests/local_model/test_fastembed.py)
-- Eval: forty questions with hand-written gold chunk ids, six of them unanswerable; recall@k (k is five) and MRR for BM25, dense and hybrid, with the hash embedder and with the real model; numbers in docs/RESULTS.md
+- Eval (retrieval only, no LLM call): forty questions with hand-written gold chunk ids, six of them unanswerable and left out of the scores, so thirty-four are scored; recall@k with k five, and MRR over the ranked list. With the real model `BAAI/bge-small-en-v1.5`, one run:
+
+| Method | recall@k | MRR |
+|---|---|---|
+| BM25 | 0.9706 [R2] | 0.9341 [R3] |
+| dense | 0.9706 [R4] | 0.9265 [R5] |
+| hybrid (rank fusion) | 1.0000 [R6] | 0.9127 [R7] |
+
+  Hybrid puts a gold chunk into the top five for every scored question, while its first gold hit sits a little lower on average than with either list alone (rank fusion lifts chunks that both lists rank in the middle). With the hash embedder used in CI the dense list is weak (dense 0.7059 [R8], MRR 0.6491 [R9]) and drags hybrid down (0.8529 [R10], MRR 0.8278 [R11]): those numbers show the pipeline works offline, not how good semantic search is. The hash numbers are pinned by a test that recomputes them and compares the raw files byte for byte; the real-model numbers by the same test marked `local_model`
 - Answers: not measured yet. Answer numbers: part two, not run yet (docs/LIVE.md: fifteen questions, two answer models, one judge, a hard cap of sixty-one counted calls)
 - Cost and latency: no live run yet. Live figures will be the API-equivalent cost reported by the Claude Code CLI, not money paid under a subscription
 - CI: GitHub Actions, lint and tests with the hash embedder only, offline, no secrets

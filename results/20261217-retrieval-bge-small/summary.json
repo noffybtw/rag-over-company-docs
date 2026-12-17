@@ -1,0 +1,21 @@
+{
+  "chunks": 86,
+  "embedder": "fastembed:BAAI/bge-small-en-v1.5",
+  "k": 5,
+  "methods": {
+    "bm25": {
+      "mrr": 0.9341,
+      "recall@5": 0.9706
+    },
+    "dense": {
+      "mrr": 0.9265,
+      "recall@5": 0.9706
+    },
+    "hybrid": {
+      "mrr": 0.9127,
+      "recall@5": 1.0
+    }
+  },
+  "questions": 40,
+  "scored": 34
+}
