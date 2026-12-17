@@ -65,6 +65,13 @@ biased in either direction; with fifteen questions per model this is a stated li
 effect. The judge scores three criteria (context relevance, groundedness, answer relevance) from
 1 to 5 in one call; a reply that is not the strict JSON verdict is a judge error, never a score.
 
+After the run (2026-12-17): both models got the same scores on every judged criterion (docs/RESULTS.md, R15 to R17
+and R22 to R24). That is the point of one judge, since a difference between the two answer sets could not have come
+from two judges, but with no difference at all it also means this set of fifteen questions cannot separate the two
+models: a ceiling effect is the likely reading, a claim that the models are equal is not made. A harder question set
+(more reasoning across chunks, near-miss unanswerable questions) is the next step; it is not done. The judge's
+scores were not checked against human labels, and a Sonnet judge may favour Sonnet's own style; neither was measured.
+
 ## Live-call cap of sixty-one, no spare
 One preflight + 2 x 15 answer calls + 30 judge calls. The counter file is locked (`flock`) around
 count and append; retries count; the cap cannot be set above sixty-one. With no spare call a retry

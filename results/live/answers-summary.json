@@ -1,0 +1,51 @@
+{
+  "cost_note": "API-equivalent cost reported by the Claude Code CLI, not money paid",
+  "judge_cost_usd_total": 0.191512,
+  "models": {
+    "claude-opus-5-5": {
+      "accepted_as_returned": 15,
+      "answer_cost_usd_mean": 0.0136,
+      "answer_cost_usd_total": 0.20472,
+      "answer_latency_ms_p50": 2432,
+      "answerable_answered": 12,
+      "answers": 15,
+      "cites_gold": 12,
+      "judge_errors": 0,
+      "judge_means": {
+        "answer_relevance": 5.0,
+        "context_relevance": 4.2,
+        "groundedness": 5.0
+      },
+      "judged": 15,
+      "missing": [],
+      "refusal_correct": 15,
+      "reported_models": [
+        "claude-opus-5-5"
+      ],
+      "unanswerable_refused": 3
+    },
+    "claude-sonnet-5-5": {
+      "accepted_as_returned": 15,
+      "answer_cost_usd_mean": 0.0067,
+      "answer_cost_usd_total": 0.101242,
+      "answer_latency_ms_p50": 1857,
+      "answerable_answered": 12,
+      "answers": 15,
+      "cites_gold": 12,
+      "judge_errors": 0,
+      "judge_means": {
+        "answer_relevance": 5.0,
+        "context_relevance": 4.2,
+        "groundedness": 5.0
+      },
+      "judged": 15,
+      "missing": [],
+      "refusal_correct": 15,
+      "reported_models": [
+        "claude-sonnet-5-5"
+      ],
+      "unanswerable_refused": 3
+    }
+  },
+  "questions": 15
+}

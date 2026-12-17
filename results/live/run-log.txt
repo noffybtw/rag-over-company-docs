@@ -1,0 +1,71 @@
+# Job log of the live run of docs/LIVE.md on 2026-12-17, from a --no-local clone of ada78f0.
+# The === times are the host clock, which is UTC + 1 (14:04:30 here = 13:04:30 UTC; the run ended 14:10:24 = 13:10:24 UTC).
+# The job log cuts every line at 160 characters, so the answer, judge and report command lines end early; the full commands are in docs/LIVE.md.
+# Left out on purpose: the auth line, the work-dir lines, the git and pip preamble, the directory listing and the DONE line (host paths and account names).
+#
+=== 14:04:30 rag-docs preflight --provider claude-cli --calls results/live/calls.jsonl --budget 61
+preflight ok
+=== rc=0 calls=1
+=== 14:04:37 rag-docs answer --live-only --provider claude-cli --model claude-sonnet-5-5 --embedder fastembed --model-cache <path of the model cache dir, removed>
+answered 15 question(s) with claude-sonnet-5-5 -> results/live/answers-claude-sonnet-5-5.jsonl
+=== rc=0 calls=16
+=== 14:06:29 rag-docs answer --live-only --provider claude-cli --model claude-opus-5-5 --embedder fastembed --model-cache <path of the model cache dir, removed>
+answered 15 question(s) with claude-opus-5-5 -> results/live/answers-claude-opus-5-5.jsonl
+=== rc=0 calls=31
+=== 14:08:04 rag-docs judge --provider claude-cli --model claude-sonnet-5-5 --embedder fastembed --model-cache <path of the model cache dir, removed>
+judged 30 answer(s) with claude-sonnet-5-5 -> results/live/judgments.jsonl
+=== rc=0 calls=61
+=== 14:10:24 rag-docs report --live-only --answers results/live/answers-claude-sonnet-5-5.jsonl results/live/answers-claude-opus-5-5.jsonl --judgments results/l
+{
+  "claude-opus-5-5": {
+    "accepted_as_returned": 15,
+    "answer_cost_usd_mean": 0.0136,
+    "answer_cost_usd_total": 0.20472,
+    "answer_latency_ms_p50": 2432,
+    "answerable_answered": 12,
+    "answers": 15,
+    "cites_gold": 12,
+    "judge_errors": 0,
+    "judge_means": {
+      "answer_relevance": 5.0,
+      "context_relevance": 4.2,
+      "groundedness": 5.0
+    },
+    "judged": 15,
+    "missing": [],
+    "refusal_correct": 15,
+    "reported_models": [
+      "claude-opus-5-5"
+    ],
+    "unanswerable_refused": 3
+  },
+  "claude-sonnet-5-5": {
+    "accepted_as_returned": 15,
+    "answer_cost_usd_mean": 0.0067,
+    "answer_cost_usd_total": 0.101242,
+    "answer_latency_ms_p50": 1857,
+    "answerable_answered": 12,
+    "answers": 15,
+    "cites_gold": 12,
+    "judge_errors": 0,
+    "judge_means": {
+      "answer_relevance": 5.0,
+      "context_relevance": 4.2,
+      "groundedness": 5.0
+    },
+    "judged": 15,
+    "missing": [],
+    "refusal_correct": 15,
+    "reported_models": [
+      "claude-sonnet-5-5"
+    ],
+    "unanswerable_refused": 3
+  }
+}
+written to results/live/answers-summary.json
+=== rc=0 calls=61
+=== e-mail left in results/live (expect none):
+=== grep rc=1 (1 = none)
+#
+# Added after the run, at import: in answers-claude-sonnet-5-5.jsonl line 10 the cost, a 19-digit float for 0.00759 USD (three places: cost_usd, costUSD, total_cost_usd),
+# was written as 0.00759 (a difference of about 8.7e-19 USD), because its digits matched the privacy gate's phone-number check. Nothing else in the five files was changed.
