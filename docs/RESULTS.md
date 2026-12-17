@@ -31,6 +31,7 @@ Every number in README.md comes from a row below. Raw output of each run is in r
 | R26 | claude-opus-5-5: p50 latency of the answer call | 2432 | ms | `rag-docs report --live-only --answers results/live/answers-claude-sonnet-5-5.jsonl results/live/answers-claude-opus-5-5.jsonl --judgments results/live/judgments.jsonl --out results/live` | 2026-12-17 | E3 | ada78f0 | results/live/answers-summary.json |
 | R27 | judge cost, all thirty judgments | 0.191512 | USD, API-equivalent figure reported by the CLI; not money paid | `rag-docs report --live-only --answers results/live/answers-claude-sonnet-5-5.jsonl results/live/answers-claude-opus-5-5.jsonl --judgments results/live/judgments.jsonl --out results/live` | 2026-12-17 | E3 | ada78f0 | results/live/answers-summary.json |
 | R28 | counted live calls used (1 preflight, 30 answer, 30 judge; cap 61; no retry) | 61 | calls | `rag-docs preflight`, `answer`, `judge` of docs/LIVE.md with `--calls results/live/calls.jsonl --budget 61` | 2026-12-17 | E3 | ada78f0 | results/live/calls.jsonl |
+| R29 | tests passed on the live-import commit, without the real model (4 skipped: the local_model tests) | 146 | tests | `pytest -p no:cacheprovider` | 2026-12-17 | E2 | 693df99 | results/20261217-tests-live/pytest.txt |
 
 ## Environments
 E1: Linux x86_64, 6 vCPU, 11 GB RAM, Python 3.12.3, no network, no LLM call; deps from requirements.lock (pip freeze of the tested venv, editable install excluded); fastembed 0.10.0 with BAAI/bge-small-en-v1.5 (ONNX export Qdrant/bge-small-en-v1.5-onnx-Q) from a local cache, HF_HUB_OFFLINE=1
@@ -44,3 +45,5 @@ Calls that failed or were retried count toward the cap.
 The retrieval rows come from one run each; BM25 does not use the embedder, so the hash run gives the same BM25 values (results/20261217-retrieval-hash/summary.json). `DIR` is a fastembed cache dir holding the model, `B` a new build dir.
 
 The live rows (R13 to R28) come from one live run, results/live; their values are copied from results/live/answers-summary.json and results/live/calls.jsonl, and the raw rows are next to them. In results/live/answers-claude-sonnet-5-5.jsonl line 10 one cost value (a 19-digit float for 0.00759 USD, three places) was shortened to 0.00759, a difference of about 8.7e-19 USD, because its digits matched the privacy gate's phone-number check; the summary rounds costs and does not change (results/live/run-log.txt).
+
+R29 ran on a fresh `--no-local` clone of 693df99 in a scratch dir, in a `[dev]` venv built for the earlier checks and reused to save disk, with the package imported from the clone's `src` (E2 otherwise).
